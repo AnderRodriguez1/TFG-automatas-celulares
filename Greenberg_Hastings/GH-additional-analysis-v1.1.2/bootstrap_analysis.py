@@ -14,9 +14,10 @@ from scipy.optimize import curve_fit
 # ============================================================
 # CONFIGURATION
 # ============================================================
-SUMMARY_FILE = Path("gh_simulation_summary.csv")
-OUTPUT_DIR = Path("bootstrap_analysis")
-OUTPUT_DIR.mkdir(exist_ok=True)
+SCRIPT_DIR = Path(__file__).resolve().parent
+SUMMARY_FILE = SCRIPT_DIR / "gh_simulation_summary.csv"
+OUTPUT_DIR = SCRIPT_DIR / "bootstrap_analysis"
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 TARGET_L = 500
 TARGET_RHO = 0.15
