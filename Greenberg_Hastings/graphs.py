@@ -350,9 +350,9 @@ def plot_individual_data(fit_bool=False, folder_path=None, show_plot=True):
                 clean_refr = np.array(clean_refr)
                 clean_avg = np.array(clean_avg)
                 p_c_guess = clean_refr[-1] + 1  # Just past the last nonzero point
-                p_0 = [0.5, 0.5, 0, p_c_guess, 0.5]
-                bounds_lower = [0.0001, 0.0001, -1, clean_refr[-1], 0.0001]
-                bounds_upper = [10, 5, 10, 250, 5]
+                p_0 = [0.5, 0.5, p_c_guess, 0.5]
+                bounds_lower = [0.0001, 0.0001, clean_refr[-1], 0.0001]
+                bounds_upper = [10, 5, 250, 5]
                 fit_params = curve_fit(curve_fit_function, clean_refr, clean_avg,
                                         p0=p_0, bounds=(bounds_lower, bounds_upper), maxfev=100000)
                 fit_x = np.linspace(min(sorted_refr), max(sorted_refr), 200)
@@ -602,7 +602,7 @@ def plot_data_collapse():
         try:
             p_c_guess = clean_refr[-1] + 1.0
             p_0           = [0.5, 0.5, p_c_guess, 0.5]
-            bounds_lower  = [0.001, 0.001, clean_refr[-1], 0.001]
+            bounds_lower  = [0.0001, 0.0001, clean_refr[-1], 0.0001]
             bounds_upper  = [10.0,  5.0,   250.0,          5.0]
 
             fit_params, _ = curve_fit(
@@ -660,9 +660,9 @@ def plot_data_collapse():
     plt.tight_layout()
     plt.show()
 
-def curve_fit_function(x, a, b, c, p_c, beta):
+def curve_fit_function(x, a, b, p_c, beta):
     base = np.maximum(p_c - x, 0)
-    return a * (x**(-b)) * np.exp(-c * x) * (base)**beta
+    return a * (x**(-b)) * (base)**beta
 
 def fss_function(x, a, b, c):
     return a - b * (x**(-c))
@@ -674,9 +674,9 @@ def main():
     app = QtWidgets.QApplication([])
     #plot_data_average()
     #plot_data_replicate()
-    compare_critical_periods()
-    #plot_individual_data(fit_bool=True)
-    plot_density_dependence()
+    #compare_critical_periods()
+    plot_individual_data(fit_bool=True)
+    #plot_density_dependence()
     #plot_data_collapse()
 
 if __name__=="__main__":
