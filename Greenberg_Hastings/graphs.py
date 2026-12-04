@@ -360,7 +360,7 @@ def plot_individual_data(fit_bool=False, folder_path=None, show_plot=True):
                 print(f"Parámetros de ajuste: {fit_params[0]}")
 
                 # El ajuste log-log con beta sale medio pocho por la variacion, igual con muchas mas muestras se podría mejorar
-                critical_period = fit_params[0][3]
+                critical_period = fit_params[0][2]
                 log_mask = (clean_refr > critical_period - 15) & (clean_refr < critical_period - 1)
                 log_density = np.log(clean_avg)[log_mask]
                 log_refr = np.log(critical_period - np.array(clean_refr)[log_mask])
