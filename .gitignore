@@ -26,6 +26,9 @@ Thumbs.db
 *temp*
 NPZs_brain_test/
 *.csv
+!gh_simulation_summary.csv
+
+  
 *.png
 *.pdf
 *.jpg
